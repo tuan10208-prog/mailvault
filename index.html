@@ -3,28 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MailVault — Save Gmail to PDF, Markdown &amp; ZIP 100% Locally</title>
-  <meta name="description" content="Export Gmail threads, invoices &amp; attachments to clean PDF, Obsidian Markdown, and ZIP + CSV 100% locally inside your browser. Zero OAuth, $19 one-time.">
+  <title>ExhibitSeal by Aurelia Labs (MailVault Legal &amp; Tax Edition) &mdash; Bates PDF, SHA-256 &amp; Invoice CSV</title>
+  <meta name="description" content="Turn Gmail threads into court-ready Bates PDFs, SHA-256 manifests, and 14-column tax-ready invoice CSVs &mdash; 100% local inside Chrome. Zero OAuth, $19 one-time lifetime license.">
   <link rel="canonical" href="https://tuan10208-prog.github.io/mailvault/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='%231e1b4b'/%3E%3Crect x='6' y='8' width='20' height='14' rx='2.5' fill='%23f8fafc'/%3E%3Cpath d='M7.5 10.5L16 17L24.5 10.5' stroke='%234338ca' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='23' r='5.5' fill='%2310b981' stroke='%231e1b4b' stroke-width='1.5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site-nav">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
-        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
-          <rect x="1" y="1" width="30" height="30" rx="7" fill="#4338ca"/>
-          <rect x="6" y="9" width="20" height="14" rx="2.5" fill="#f8fafc"/>
-          <path d="M7.5 11L16 17.5L24.5 11" stroke="#4f46e5" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="7" fill="#1e1b4b"/>
+          <rect x="6" y="8" width="20" height="14" rx="2.5" fill="#f8fafc"/>
+          <path d="M7.5 10.5L16 17L24.5 10.5" stroke="#4338ca" stroke-width="2.2" fill="none" stroke-linecap="round"/>
           <circle cx="24" cy="23" r="5.5" fill="#10b981" stroke="#1e1b4b" stroke-width="1.5"/>
+          <path d="M21.8 23l1.5 1.5 3-3" stroke="#ffffff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <span>MailVault</span>
+        <span class="brand-text">
+          <span>ExhibitSeal <span style="font-weight: 600; font-size: 14px; color: #475569;">by Aurelia Labs</span></span>
+          <span class="brand-sub">MailVault Legal &amp; Tax Edition</span>
+        </span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Main navigation">
         <a href="#features">Features</a>
-        <a href="#compare">Compare</a>
+        <a href="tools/mbox-to-bates-pdf.html" class="nav-pill">Free .EML/.MBOX Tool</a>
+        <a href="compare/cloudhq-alternative.html">Compare vs cloudHQ</a>
         <a href="#pricing">Pricing</a>
-        <a href="#faq">FAQ</a>
         <a href="privacy.html">Privacy</a>
       </nav>
     </div>
@@ -34,53 +39,98 @@
     <section class="hero">
       <div class="container">
         <span class="hero-badge">100% Browser-Local &bull; Zero Google OAuth &bull; Chrome MV3</span>
-        <h1>Save Gmail to Clean PDF, Markdown &amp; ZIP &mdash; 100% Locally</h1>
+        <p class="edition-kicker">ExhibitSeal by Aurelia Labs &mdash; (MailVault Legal &amp; Tax Edition)</p>
+        <h1>Turn Gmail Threads into Court-Ready Bates PDFs, SHA-256 Manifests &amp; Tax-Ready Invoice CSVs &mdash; 100% Local, $19 One-Time (No Subscription).</h1>
         <p class="hero-sub">
-          Archive receipts, client threads, and real attachments into clean A4/Letter PDFs,
-          Obsidian/Notion Markdown, and tax-ready CSV &amp; ZIP bundles without uploading a single byte to third-party servers.
+          Built for attorneys, paralegals, founders, and bookkeepers who refuse to hand full Gmail OAuth tokens to $149/yr cloud servers.
+          Export real searchable <code>.pdf</code> files, merged Bates PDF binders, cryptographic <code>manifest_sha256.json</code> proofs,
+          14-column accounting CSVs, and Obsidian Markdown straight from your active Gmail session.
         </p>
         <div class="hero-ctas">
-          <a href="#checkout" class="btn btn-primary">Get Pro &mdash; $19 One-Time</a>
-          <a href="#features" class="btn btn-secondary">See How It Works</a>
+          <a href="#checkout" class="btn btn-primary">Get ExhibitSeal Pro &mdash; $19 One-Time</a>
+          <a href="tools/mbox-to-bates-pdf.html" class="btn btn-emerald">Try Free .EML / .MBOX to Bates PDF Tool</a>
+          <a href="compare/cloudhq-alternative.html" class="btn btn-secondary">Compare vs cloudHQ ($149/yr) &amp; ThreadPDF</a>
         </div>
         <div class="trust-row">
-          <span>&#10004; No OAuth Token Risk</span>
-          <span>&#10004; 5 Free Exports Daily Forever</span>
+          <span>&#10004; Zero OAuth &amp; Zero Servers</span>
+          <span>&#10004; Real PDFs + SHA-256 Audit Manifest</span>
+          <span>&#10004; 5 Free Daily Exports Forever</span>
           <span>&#10004; 14-Day Money-Back Guarantee</span>
+        </div>
+
+        <div class="proof-strip" aria-label="Sample ExhibitSeal export bundle contents">
+          <div class="proof-strip-header">
+            <span>Sample Local Bundle Output: <code>ExhibitSeal_2026-12-15_Discovery_Batch.zip</code></span>
+            <span class="bates-pill">BATES: EXHIBIT-0001 &rarr; EXHIBIT-0048</span>
+          </div>
+          <div class="proof-grid">
+            <div class="proof-box">
+              <strong>1. Searchable PDFs + Binder</strong>
+              <span>00_EXHIBIT_BINDER_TOC.pdf<br>pdfs/EXHIBIT-0001_Acme_Invoice.pdf</span>
+            </div>
+            <div class="proof-box">
+              <strong>2. Cryptographic Integrity</strong>
+              <span>manifest_sha256.json (verified with sha256sum)<br>sha256: 9f84c2...d10e</span>
+            </div>
+            <div class="proof-box">
+              <strong>3. Tax &amp; Audit Metadata</strong>
+              <span>invoices_metadata.csv (14 columns, UTF-8 BOM)<br>Invoice #, Currency, Amount, Bates Range, SHA-256</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section" id="features">
       <div class="container">
-        <h2 class="section-title">Built for Tax Season, Knowledge Bases &amp; Legal Records</h2>
+        <h2 class="section-title">Three Concrete Outcomes &mdash; Zero Print-Dialog Fatigue, Zero Cloud Exposure</h2>
         <p class="section-sub">
-          Everything executes locally inside your browser using your active Gmail tab session.
+          Everything runs locally inside your browser using your authenticated Gmail session or local <code>.eml</code> / Google Takeout <code>.mbox</code> archives.
         </p>
         <div class="grid-3">
           <article class="card">
-            <h3>Clean Vector PDF + TOC</h3>
+            <span class="card-tag">Outcome 1 &bull; Bulk Real PDFs</span>
+            <h3>Real Searchable <code>.pdf</code> Files Inside Bulk ZIP</h3>
             <p>
-              Export single threads or merge multi-thread selections into one printable A4 or US Letter PDF
-              with an automatic Table of Contents, page breaks, and optional quote/signature stripping.
+              Stop clicking Ctrl+P 50 times or settling for raw HTML dumps. Export individual searchable vector <code>.pdf</code> files
+              inside every bulk ZIP, plus a single merged Bates PDF Binder complete with an automatic Table of Contents and clean A4/Letter pagination.
             </p>
           </article>
           <article class="card">
-            <h3>Obsidian &amp; Notion Markdown</h3>
+            <span class="card-tag">Outcome 2 &bull; Legal Discovery</span>
+            <h3>Court-Ready Bates Stamping &amp; SHA-256 Manifest</h3>
             <p>
-              Deterministic HTML-to-Markdown conversion complete with YAML frontmatter
-              (<code>title</code>, <code>thread_id</code>, <code>date</code>, <code>participants</code>, <code>attachments</code>),
-              tables, code fences, and blockquotes.
+              Apply sequential custom Bates numbers (e.g., <code>EXHIBIT-0001</code>) across every page footer, preserve full RFC headers
+              (<code>From</code> / <code>To</code> / <code>Cc</code> / <code>UTC</code> timestamp), and generate a cryptographic
+              <code>manifest_sha256.json</code> verifiable with standard <code>sha256sum</code>.
             </p>
           </article>
           <article class="card">
-            <h3>Bulk ZIP + Attachments + Tax CSV</h3>
+            <span class="card-tag">Outcome 3 &bull; Bookkeeper &amp; Tax</span>
+            <h3>14-Column Tax CSV + Binary Attachments</h3>
             <p>
-              Select multiple Gmail rows and download one UTF-8 ZIP containing individual HTML/Markdown files,
-              real binary attachments (supporting Vietnamese/Unicode/Emoji names), and an Excel-ready
-              <code>invoices_metadata.csv</code>.
+              Download one UTF-8 ZIP containing real binary attachments (with Unicode/Vietnamese/Emoji filename preservation) alongside an
+              Excel-ready 14-column CSV auto-extracting <strong>Invoice Number, Currency, Amount, Attachments, Bates Range &amp; PDF SHA-256</strong>
+              (plus Obsidian/Notion Markdown <code>.md</code> exports).
             </p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="callout-banner">
+          <div>
+            <h2>Need to Convert <code>.eml</code> or Google Takeout <code>.mbox</code> Files Right Now?</h2>
+            <p>
+              Use our free 100% in-browser <strong>.EML / .MBOX to Bates PDF &amp; SHA-256 Converter</strong> &mdash; zero upload,
+              zero registration, works offline on your machine with built-in sample legal &amp; invoice emails.
+            </p>
+          </div>
+          <div>
+            <a href="tools/mbox-to-bates-pdf.html" class="btn btn-emerald">Open Free Bates PDF Tool &rarr;</a>
+          </div>
         </div>
       </div>
     </section>
@@ -89,42 +139,49 @@
       <div class="container">
         <h2 class="section-title">Why Pay $149.90/Year for Cloud OAuth Tools?</h2>
         <p class="section-sub">
-          Compare MailVault&rsquo;s privacy-first local architecture and one-time lifetime license against cloud subscription extensions.
+          Compare ExhibitSeal (MailVault Legal &amp; Tax Edition)&rsquo;s local-first architecture and $19 lifetime pricing against cloud subscriptions.
+          <a href="compare/cloudhq-alternative.html">See full 5-tool breakdown vs cloudHQ, ThreadPDF, M2pdf &amp; FolioClerk &rarr;</a>
         </p>
         <div class="table-wrap">
           <table class="compare-table">
             <thead>
               <tr>
                 <th>Capability</th>
-                <th>MailVault v1.0</th>
+                <th class="highlight">ExhibitSeal (MailVault Legal &amp; Tax Edition)</th>
                 <th>cloudHQ Save Emails to PDF</th>
+                <th>ThreadPDF / M2pdf</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>Pricing Model</td>
                 <td class="highlight">$19 One-Time Lifetime</td>
-                <td>$149.90 / year recurring</td>
+                <td>~$149.90 / year recurring</td>
+                <td>$49.99/yr (ThreadPDF) &bull; $79.99/yr or $299.99 lifetime (M2pdf)</td>
               </tr>
               <tr>
                 <td>Privacy &amp; Data Flow</td>
                 <td class="highlight">100% Browser-Local (Zero Servers)</td>
                 <td>Routes via cloudHQ cloud servers</td>
+                <td>Extension/OAuth-assisted processing</td>
               </tr>
               <tr>
                 <td>Google OAuth Access</td>
                 <td class="highlight">Zero OAuth scopes requested</td>
-                <td>Requires full Gmail OAuth permissions</td>
+                <td>Requires broad Gmail OAuth permissions</td>
+                <td>OAuth / account permissions required</td>
               </tr>
               <tr>
-                <td>Export Formats</td>
-                <td class="highlight">Vector PDF + TOC, Markdown (.md), UTF-8 ZIP, Tax CSV</td>
-                <td>PDF / Cloud sync only (no Obsidian YAML Markdown)</td>
+                <td>Legal &amp; Tax Outputs</td>
+                <td class="highlight">Bates PDFs + Merged Binder TOC + <code>manifest_sha256.json</code> + 14-Col Invoice CSV + UTF-8 ZIP + Markdown</td>
+                <td>PDF / Cloud sync (no local SHA-256 manifest or 14-col tax CSV)</td>
+                <td>Thread PDF compilation (no 14-col tax CSV + Obsidian MD)</td>
               </tr>
               <tr>
                 <td>Free Tier Limit</td>
-                <td class="highlight">5 exports/day forever (resets daily)</td>
-                <td>Watermarked / strict monthly or lifetime cap</td>
+                <td class="highlight">5 single-thread exports/day (resets daily) + Free unlimited <code>.eml</code>/<code>.mbox</code> web tool</td>
+                <td>Watermarked / strict cap</td>
+                <td>Limited trial / annual paywall</td>
               </tr>
             </tbody>
           </table>
@@ -132,50 +189,50 @@
       </div>
     </section>
 
-    <section class="section" id="pricing">
+    <section class="section section-alt" id="pricing">
       <div class="container">
-        <h2 class="section-title">Simple, Honest Pricing</h2>
+        <h2 class="section-title">Simple, Honest Pricing &mdash; No Subscription Trap</h2>
         <p class="section-sub">
-          Start free with 5 exports every single day, or unlock unlimited Pro features once for $19.
+          Start free with 5 single-thread exports every day (resets daily), or unlock unlimited bulk Bates PDFs, SHA-256 manifests, attachments ZIP, and 14-column Invoice CSV once for $19.
         </p>
         <div class="grid-2">
           <article class="card pricing-card">
             <h3>Free Tier</h3>
             <div class="price-tag">$0 <span class="price-period">/ forever</span></div>
-            <p>Generous daily limit that resets automatically every day (YYYY-MM-DD).</p>
+            <p>Generous daily quota that resets automatically every calendar day (<code>YYYY-MM-DD</code>).</p>
             <ul class="feature-list">
               <li>5 single-thread exports per day (never lifetime capped)</li>
-              <li>Clean Vector PDF (A4 / US Letter)</li>
-              <li>Obsidian &amp; Notion Markdown (.md)</li>
-              <li>Strip quoted replies &amp; signatures</li>
-              <li>100% local processing &amp; zero watermarks</li>
+              <li>Clean searchable Vector PDF (A4 / US Letter)</li>
+              <li>Obsidian &amp; Notion Markdown (<code>.md</code>)</li>
+              <li>Strip quoted replies &amp; email signatures</li>
+              <li>Unlimited free use of the in-browser <a href="tools/mbox-to-bates-pdf.html">.EML / .MBOX Bates PDF Tool</a></li>
             </ul>
-            <a href="privacy.html" class="btn btn-secondary">Privacy &amp; Architecture</a>
+            <a href="tools/mbox-to-bates-pdf.html" class="btn btn-secondary">Use Free .EML / .MBOX Tool</a>
           </article>
 
           <article class="card pricing-card featured">
-            <h3>MailVault Pro</h3>
+            <h3>ExhibitSeal Pro Lifetime</h3>
             <div class="price-tag">$19 <span class="price-period">/ one-time lifetime</span></div>
-            <p>Pay once, own forever. Includes all future v1.x updates &amp; 14-day refund policy.</p>
+            <p>Pay once via Dodo Payments or Polar.sh, own forever. Includes all v1.x updates &amp; 14-day refund policy.</p>
             <ul class="feature-list">
-              <li>Unlimited daily exports</li>
-              <li>Bulk multi-thread Gmail inbox selection</li>
-              <li>Merged multi-thread PDF with Table of Contents</li>
-              <li>Bulk ZIP archive with real binary attachments</li>
-              <li>Accountant-ready UTF-8 BOM <code>invoices_metadata.csv</code></li>
+              <li>Unlimited daily Gmail exports</li>
+              <li>Bulk multi-thread inbox selection &rarr; real searchable <code>.pdf</code> files inside ZIP</li>
+              <li>Merged Bates PDF Binder with Table of Contents &amp; custom prefix (<code>EXHIBIT-0001</code>)</li>
+              <li>Cryptographic <code>manifest_sha256.json</code> verifiable via <code>sha256sum</code></li>
+              <li>Real binary attachments + 14-column Tax CSV (Invoice #, Currency, Amount, Bates Range, PDF SHA-256)</li>
             </ul>
             <a id="pro-checkout-btn" href="#checkout" class="btn btn-primary">Buy Pro &mdash; $19 One-Time</a>
           </article>
         </div>
 
-        <div id="checkout" class="card" style="margin-top: 24px; border-color: #c7d2fe; background: #eef2ff;">
+        <div id="checkout" class="card checkout-panel">
           <h3>Instant Pro License Checkout ($19 One-Time Lifetime)</h3>
           <p>
-            After completing checkout via our Merchant of Record (Polar.sh / Dodo Payments), paste your license key
-            into <strong>MailVault Settings &rarr; License Activation</strong> to unlock unlimited bulk exports, real
-            attachment ZIPs, and Tax CSV immediately. Covered by our <a href="refund.html">14-day money-back guarantee</a>.
+            Checkout is processed securely by our Merchant of Record (<strong>Dodo Payments</strong> / <strong>Polar.sh</strong>) with automatic VAT/sales tax invoicing.
+            After purchase, paste your license key into <strong>ExhibitSeal (MailVault) Settings &rarr; License Activation</strong> to unlock unlimited bulk Bates PDFs,
+            <code>manifest_sha256.json</code>, real attachment ZIPs, and 14-column Tax CSV immediately. Covered by our <a href="refund.html">14-day money-back guarantee</a>.
           </p>
-          <div style="margin-top: 14px; display: flex; gap: 12px; flex-wrap: wrap;">
+          <div class="checkout-actions">
             <a id="checkout-action-link" href="https://tuan10208-prog.github.io/mailvault/#checkout" class="btn btn-primary">
               Proceed to Pro Checkout ($19 One-Time)
             </a>
@@ -191,7 +248,7 @@
           <h2 class="section-title">Zero-Knowledge Local Privacy Guarantee</h2>
           <p>
             100% local processing; zero emails, tokens, or attachments ever leave your browser.
-            MailVault requests only minimal Chrome Manifest V3 permissions (<code>activeTab</code>,
+            ExhibitSeal (MailVault Legal &amp; Tax Edition) requests only minimal Chrome Manifest V3 permissions (<code>activeTab</code>,
             <code>storage</code>, <code>downloads</code>, <code>https://mail.google.com/*</code>, and
             <code>https://mail-attachment.googleusercontent.com/*</code>).
             Only optional Pro license key validation touches the Merchant of Record API.
@@ -206,33 +263,59 @@
         <h2 class="section-title">Frequently Asked Questions</h2>
         <div class="faq-list">
           <details class="faq-item">
-            <summary>Does MailVault require Google OAuth or read my inbox on a server?</summary>
+            <summary>Why is it called ExhibitSeal by Aurelia Labs (MailVault Legal &amp; Tax Edition)?</summary>
             <p>
-              No. MailVault never requests Google OAuth scopes and operates no backend email servers.
-              All parsing, PDF rendering, Markdown generation, CSV formatting, and ZIP building happen locally in Chrome.
+              Our Chrome extension originated as MailVault and is operated by Aurelia Labs (Bui Quoc Truc, Vietnam).
+              We use the distinctive <strong>ExhibitSeal</strong> brand with the <strong>MailVault Legal &amp; Tax Edition</strong> subtitle to reflect our specialized Bates numbering,
+              SHA-256 verification manifest, and 14-column invoice CSV capabilities while maintaining full continuity across our documentation and billing.
             </p>
           </details>
           <details class="faq-item">
-            <summary>How does the Free plan reset?</summary>
+            <summary>Does ExhibitSeal require Google OAuth or read my inbox on a server?</summary>
             <p>
-              You receive 5 free single-thread exports every calendar day (YYYY-MM-DD). Unlike extensions with
-              a strict 50-email lifetime cap, your free quota automatically resets to 5 every day.
+              No. ExhibitSeal never requests Google OAuth scopes and operates no backend email servers.
+              All parsing, Bates PDF rendering, SHA-256 hashing, Markdown generation, 14-column CSV formatting, and ZIP building happen locally in Chrome.
             </p>
           </details>
           <details class="faq-item">
-            <summary>Can I export Vietnamese, Japanese, or Emoji attachment filenames into ZIP?</summary>
+            <summary>How can opposing counsel, an auditor, or my accountant verify the exported PDFs?</summary>
             <p>
-              Yes. MailVault&rsquo;s built-in binary ZIP engine enables UTF-8 language encoding flag (bit 11 / <code>0x0800</code>)
-              and cross-platform filename sanitization so non-ASCII and emoji filenames extract cleanly on Windows, macOS, and Linux.
+              Every Pro ZIP export includes <code>manifest_sha256.json</code> mapping each generated Bates-numbered PDF and attachment to its SHA-256 digest,
+              along with the exact Bates range and PDF SHA-256 columns inside <code>invoices_metadata.csv</code>. Anyone can verify file integrity locally using
+              standard <code>sha256sum</code> or macOS <code>shasum -a 256</code>.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>How does the Free plan reset, and what is the Free Web Tool?</summary>
+            <p>
+              In the Chrome extension, you receive 5 free single-thread exports every calendar day (<code>YYYY-MM-DD</code>) &mdash; resetting automatically daily.
+              Additionally, our <a href="tools/mbox-to-bates-pdf.html">Free .EML / .MBOX to Bates PDF Web Tool</a> runs 100% inside your browser for unlimited offline conversion of exported email files.
             </p>
           </details>
           <details class="faq-item">
             <summary>What is your refund policy?</summary>
             <p>
-              All MailVault Pro purchases include a 14-day no-questions-asked refund guarantee. See our
+              All ExhibitSeal Pro purchases include a 14-day no-questions-asked refund guarantee. See our
               <a href="refund.html">Refund Policy</a> for instant details.
             </p>
           </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="review">
+      <div class="container">
+        <div class="card">
+          <span class="card-tag">Feedback &amp; Chrome Web Store Review</span>
+          <h2 class="section-title">Share Feedback or Rate ExhibitSeal</h2>
+          <p>
+            Using <strong>ExhibitSeal (MailVault Legal &amp; Tax Edition)</strong> for legal discovery, client audits, or tax season?
+            Once our Chrome Web Store listing goes live, your honest rating helps other attorneys, paralegals, and founders discover
+            a zero-OAuth, one-time-license alternative to cloud subscriptions.
+            For direct bug reports, feature requests, or custom Bates workflow questions, email
+            <a href="mailto:aurelia.labs.vn@gmail.com">aurelia.labs.vn@gmail.com</a> or open an issue on
+            <a href="https://github.com/tuan10208-prog/mailvault">GitHub</a>.
+          </p>
         </div>
       </div>
     </section>
@@ -240,8 +323,10 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>&copy; 2026 Aurelia Labs (Bui Quoc Truc, Vietnam) &mdash; MailVault. Support: <a href="mailto:aurelia.labs.vn@gmail.com">aurelia.labs.vn@gmail.com</a></div>
+      <div>&copy; 2026 Aurelia Labs (Bui Quoc Truc, Vietnam) &mdash; ExhibitSeal (MailVault Legal &amp; Tax Edition). Support: <a href="mailto:aurelia.labs.vn@gmail.com">aurelia.labs.vn@gmail.com</a></div>
       <div class="footer-links">
+        <a href="tools/mbox-to-bates-pdf.html">Free .EML/.MBOX Tool</a>
+        <a href="compare/cloudhq-alternative.html">Compare vs cloudHQ</a>
         <a href="https://github.com/tuan10208-prog/mailvault">GitHub</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>

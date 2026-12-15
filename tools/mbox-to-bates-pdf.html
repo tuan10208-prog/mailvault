@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Local .EML &amp; Google Takeout .MBOX to Bates PDF Converter (Zero Upload) &mdash; ExhibitSeal</title>
+  <meta name="description" content="Free 100% in-browser .eml and Google Takeout .mbox to Bates-numbered PDF converter with SHA-256 manifest. Zero server upload. Ideal for divorce court, legal discovery &amp; tax audits.">
+  <link rel="canonical" href="https://tuan10208-prog.github.io/mailvault/tools/mbox-to-bates-pdf.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='%231e1b4b'/%3E%3Crect x='6' y='8' width='20' height='14' rx='2.5' fill='%23f8fafc'/%3E%3Cpath d='M7.5 10.5L16 17L24.5 10.5' stroke='%234338ca' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='23' r='5.5' fill='%2310b981' stroke='%231e1b4b' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand">
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="7" fill="#1e1b4b"/>
+          <rect x="6" y="8" width="20" height="14" rx="2.5" fill="#f8fafc"/>
+          <path d="M7.5 10.5L16 17L24.5 10.5" stroke="#4338ca" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <circle cx="24" cy="23" r="5.5" fill="#10b981" stroke="#1e1b4b" stroke-width="1.5"/>
+          <path d="M21.8 23l1.5 1.5 3-3" stroke="#ffffff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span>ExhibitSeal <span style="font-weight: 600; font-size: 14px; color: #475569;">by Aurelia Labs</span></span>
+          <span class="brand-sub">MailVault Legal &amp; Tax Edition</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="mbox-to-bates-pdf.html" class="nav-pill">Free .EML/.MBOX Tool</a>
+        <a href="../compare/cloudhq-alternative.html">Compare vs cloudHQ</a>
+        <a href="../index.html#pricing">Pro ($19)</a>
+        <a href="../privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-compact">
+      <div class="container">
+        <span class="hero-badge">100% In-Browser WebCrypto &amp; PDF Engine &bull; Zero Server Upload &bull; Unlimited Free</span>
+        <p class="edition-kicker">ExhibitSeal Free Companion Utility</p>
+        <h1>Free Local <code>.eml</code> &amp; Google Takeout <code>.mbox</code> to Bates PDF Converter (100% In-Browser, Zero Upload)</h1>
+        <p class="hero-sub">
+          Convert Gmail emails for divorce court, civil legal discovery, or tax audits into a searchable,
+          Bates-numbered PDF binder with Table of Contents and a cryptographic <code>manifest_sha256.json</code> &mdash;
+          without uploading sensitive correspondence to any external server.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container tool-workspace">
+        <div class="card">
+          <div class="controls-grid">
+            <div class="field">
+              <label for="bates-prefix">Bates Number Prefix</label>
+              <input id="bates-prefix" type="text" value="EXHIBIT-" maxlength="24" placeholder="EXHIBIT-">
+            </div>
+            <div class="field">
+              <label for="bates-start">Start Number</label>
+              <input id="bates-start" type="number" value="1" min="1" step="1">
+            </div>
+            <div class="field">
+              <label for="paper-size">Paper Size</label>
+              <select id="paper-size">
+                <option value="A4" selected>A4 (210 &times; 297 mm)</option>
+                <option value="Letter">US Letter (8.5 &times; 11 in)</option>
+              </select>
+            </div>
+            <div class="field" style="justify-content: flex-end;">
+              <button id="rebuild-btn" type="button" class="btn btn-secondary" disabled>Re-Stamp with Current Settings</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="dropzone" class="dropzone" tabindex="0" aria-label="Drop .eml or .mbox files here">
+          <h2>Drop <code>.eml</code> Files or a Google Takeout <code>.mbox</code> Archive Here</h2>
+          <p>
+            Supports multi-file <code>.eml</code> selection, RFC-2047 UTF-8 headers, <code>quoted-printable</code>, <code>base64</code>,
+            and multipart MIME boundaries. Everything executes locally in RAM.
+          </p>
+          <input id="file-input" class="file-input-hidden" type="file" accept=".eml,.mbox,message/rfc822,application/mbox" multiple>
+          <div class="dropzone-actions">
+            <button id="choose-files-btn" type="button" class="btn btn-primary">Choose .EML / .MBOX Files</button>
+            <button id="load-sample-btn" type="button" class="btn btn-emerald">Load Sample Legal &amp; Invoice Emails</button>
+          </div>
+        </div>
+
+        <div id="status-bar" class="status-bar" role="status" aria-live="polite">
+          Ready. Drop <code>.eml</code> or <code>.mbox</code> files above, or click <strong>Load Sample Legal &amp; Invoice Emails</strong> for a 1-click demo.
+        </div>
+
+        <div id="results-panel" class="tool-workspace is-hidden">
+          <div class="summary-stats">
+            <div class="stat-card">
+              <div class="stat-label">Parsed Emails</div>
+              <div id="stat-emails" class="stat-value">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Total PDF Pages</div>
+              <div id="stat-pages" class="stat-value">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Bates Range</div>
+              <div id="stat-bates-range" class="stat-value">-</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Binder PDF SHA-256</div>
+              <div id="stat-pdf-sha" class="stat-value">-</div>
+            </div>
+          </div>
+
+          <div class="download-bar">
+            <button id="download-pdf-btn" type="button" class="btn btn-primary" disabled>Download Bates-Numbered PDF</button>
+            <button id="download-manifest-btn" type="button" class="btn btn-secondary" disabled>Download SHA-256 Manifest (.json)</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="compare-table" aria-label="Parsed emails preview">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Bates Range</th>
+                  <th>Date</th>
+                  <th>From</th>
+                  <th>Subject</th>
+                  <th>SHA-256</th>
+                </tr>
+              </thead>
+              <tbody id="preview-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="callout-banner">
+          <div>
+            <h2>Skip the Google Takeout Wait</h2>
+            <p>
+              Tired of waiting hours for Google Takeout <code>.mbox</code>? Export selected Gmail threads directly inside your inbox
+              in 1 click &mdash; with real binary attachments + 14-column Tax Invoice CSV &mdash; with <strong>ExhibitSeal</strong> ($19 one-time, 100% local).
+            </p>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="../index.html#checkout" class="btn btn-emerald">Get ExhibitSeal Pro ($19 One-Time) &rarr;</a>
+            <a href="../compare/cloudhq-alternative.html" class="btn btn-secondary">Compare vs cloudHQ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">How to Export &amp; Verify Emails for Legal Discovery or Court</h2>
+        <div class="grid-3">
+          <article class="card">
+            <h3>1. Convert Gmail Takeout or .EML Locally</h3>
+            <p>
+              Download individual messages via Gmail&rsquo;s <em>Download message</em> (<code>.eml</code>) or archive a label via Google Takeout (<code>.mbox</code>).
+              Drop them into this page &mdash; zero bytes ever cross the network.
+            </p>
+          </article>
+          <article class="card">
+            <h3>2. Apply Sequential Bates Numbers</h3>
+            <p>
+              Set your custom exhibit prefix (such as <code>EXHIBIT-</code>, <code>DEF-</code>, or <code>TAX2026-</code>) and starting number.
+              Every page receives a crisp vector footer stamp plus a front-loaded Table of Contents.
+            </p>
+          </article>
+          <article class="card">
+            <h3>3. Verify Integrity with <code>sha256sum</code></h3>
+            <p>
+              Pair the downloaded binder PDF with <code>manifest_sha256.json</code>. Anyone can confirm the PDF has not been altered since creation by running
+              <code>sha256sum ExhibitSeal_EXHIBIT_Binder.pdf</code>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 Aurelia Labs (Bui Quoc Truc, Vietnam) &mdash; ExhibitSeal (MailVault Legal &amp; Tax Edition). Support: <a href="mailto:aurelia.labs.vn@gmail.com">aurelia.labs.vn@gmail.com</a></div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../compare/cloudhq-alternative.html">Compare vs cloudHQ</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Service</a>
+        <a href="../refund.html">Refund Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="mbox_tool.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tuan10208-prog.github.io/mailvault/sitemap.xml
