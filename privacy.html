@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — MailVault</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand"><span>MailVault</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="refund.html">Refunds</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="legal-doc">
+      <h1>Privacy Policy</h1>
+      <p><strong>Effective Date:</strong> December 15, 2026</p>
+
+      <p>
+        <strong>Summary:</strong> 100% local processing; zero emails, tokens, or attachments ever leave your browser;
+        only optional Pro license key validation touches the Merchant of Record API.
+      </p>
+
+      <h2>1. Zero Email Collection &amp; 100% Local Processing</h2>
+      <p>
+        MailVault is engineered as a strictly client-side Chrome Manifest V3 browser extension.
+        All email parsing, HTML sanitization, Markdown conversion, CSV metadata generation,
+        print-to-PDF layout rendering, and ZIP archive construction run entirely inside your local browser memory.
+        We do not operate cloud proxy servers, and we never transmit, store, inspect, sell, or share your emails,
+        contacts, subject lines, or attachments.
+      </p>
+
+      <h2>2. Chrome Extension Permissions Explained</h2>
+      <ul>
+        <li><code>activeTab</code>: Reads only the active Gmail tab you explicitly choose to export when triggering MailVault.</li>
+        <li><code>https://mail.google.com/*</code>: Fetches print-formatted thread content and attachment links via same-origin requests using your already-authenticated browser session (avoiding Google OAuth tokens completely).</li>
+        <li><code>https://mail-attachment.googleusercontent.com/*</code>: Downloads binary email attachment files directly from Google&rsquo;s attachment CDN when you trigger a Pro ZIP archive locally inside your browser.</li>
+        <li><code>storage</code>: Stores local export preferences, your daily Free quota counter (<code>YYYY-MM-DD</code>), temporary print preview payloads, and your local Pro license cache in <code>chrome.storage.local</code>.</li>
+        <li><code>downloads</code>: Saves your generated <code>.md</code>, <code>.html</code>, and <code>.zip</code> files directly to your device&rsquo;s Downloads folder.</li>
+      </ul>
+
+      <h2>3. Optional Pro License Validation</h2>
+      <p>
+        If you choose to purchase and activate MailVault Pro ($19 one-time), the extension sends only your entered
+        license key and product identifier to our Merchant of Record license verification endpoint
+        (Polar.sh, Dodo Payments, or Gumroad) to verify license validity. License verification state is cached
+        locally for 7 days (with a 14-day offline grace period) to minimize network requests.
+      </p>
+
+      <h2>4. Analytics, Cookies &amp; Google API Services User Data Policy</h2>
+      <p>
+        MailVault uses zero third-party analytics scripts, zero advertising trackers, and zero tracking cookies.
+        MailVault does not use Google OAuth APIs and never accesses Google user data outside the user-initiated local browser export flow.
+      </p>
+
+      <h2>5. Operator Identity, Contact &amp; Data Rights (GDPR / CCPA)</h2>
+      <p>
+        MailVault is operated by <strong>Aurelia Labs (Bui Quoc Truc, Vietnam)</strong>, published at
+        <a href="https://tuan10208-prog.github.io/mailvault/">https://tuan10208-prog.github.io/mailvault/</a>.
+        Because MailVault stores no email data on external servers, all exported data resides exclusively on your device.
+        You may clear all extension preferences and cached license status at any time via MailVault Settings or by
+        removing the extension. For billing or privacy questions, contact
+        <a href="mailto:aurelia.labs.vn@gmail.com">aurelia.labs.vn@gmail.com</a>.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 Aurelia Labs (Bui Quoc Truc, Vietnam) &mdash; MailVault</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="refund.html">Refund Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
